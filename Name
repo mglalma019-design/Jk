@@ -1,0 +1,195 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+local Players = game:GetService("Players"); local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService"); local TS = game:GetService("TeleportService")
+local Lighting = game:GetService("Lighting"); local TwS = game:GetService("TweenService")
+local VirtualUser = game:GetService("VirtualUser")
+local lp = Players.LocalPlayer; local mouse = lp:GetMouse()
+
+pcall(function() game.StarterGui:SetCore("SendNotification", {Title="BOTAK-HUB 👑", Text="Full Script Restored! 😈", Duration=5}) end)
+
+local Set = {WS=16, Grav=196.2, FOV=70, JP=50, FU=0, FD=0, FF=0, FB=0, FL=0, FR=0, NC=false, IJ=false, ESP=false, II=false, AFK=false}
+
+lp.Idled:Connect(function() if Set.AFK then VirtualUser:CaptureController(); VirtualUser:ClickButton2(Vector2.new()) end end)
+UIS.JumpRequest:Connect(function() if Set.IJ and lp.Character and lp.Character:FindFirstChildOfClass("Humanoid") then lp.Character:FindFirstChildOfClass("Humanoid"):ChangeState(Enum.HumanoidStateType.Jumping) end end)
+
+local function MkESP(p)
+    if p == lp then return end
+    local h = p.Character and p.Character:FindFirstChild("BotakESP")
+    if not h then h = Instance.new("Highlight"); h.Name="BotakESP"; h.DepthMode=1; h.FillTransparency=0.5; h.OutlineTransparency=0.2; h.FillColor=Color3.fromRGB(120,130,255) end
+    RunService.RenderStepped:Connect(function() if Set.ESP and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then h.Parent=p.Character; h.Enabled=true else if h then h.Enabled=false end end end)
+end
+
+local NoclipCon; local function ToggleNoclip(state)
+    if NoclipCon then NoclipCon:Disconnect() NoclipCon=nil end
+    if state then NoclipCon = RunService.Stepped:Connect(function() if lp.Character then for _,v in pairs(lp.Character:GetDescendants()) do if v:IsA("BasePart") then v.CanCollide=false end end end end) end
+end
+
+local function BypassTopTween(TCF)
+    local Root, Hum = lp.Character:FindFirstChild("HumanoidRootPart"), lp.Character:FindFirstChild("Humanoid")
+    if Root and Hum then
+        ToggleNoclip(true); Hum.PlatformStand = true 
+        local FTarget = TCF * CFrame.new(0,50,0); local SPos = Root.CFrame
+        local Steps = math.ceil((SPos.Position - FTarget.Position).Magnitude / 40)
+        for i = 1, Steps do
+            local t = TwS:Create(Root, TweenInfo.new(40/600, Enum.EasingStyle.Linear), {CFrame = SPos:Lerp(FTarget, i/Steps)})
+            t:Play(); t.Completed:Wait(); Root.Velocity = Vector3.zero; Root.RotVelocity = Vector3.zero
+        end
+        Root.Anchored=true; Root.CFrame=TCF; task.wait(0.3); Root.Anchored=false; Hum.PlatformStand=false; ToggleNoclip(false); Hum:ChangeState(Enum.HumanoidStateType.Landed)
+    end
+end
+
+-- === ALL YOUR ITS SCRIPTS (PACKAGED FOR SCRIPT HUB) === --
+
+local function ITS_EscapeShredded()
+    local W = Rayfield:CreateWindow({Name="Escape Shredded", LoadingTitle="Loading...", ConfigurationSaving={Enabled=false}})
+    local T = W:CreateTab("Zones", 4483362458)
+    T:CreateButton({Name="og zones (Top)", Callback=function() BypassTopTween(CFrame.new(-0.93, 120.48, -3278.55)) end})
+    T:CreateButton({Name="lobby zones (Top)", Callback=function() BypassTopTween(CFrame.new(-22.22, 141.15, 50.53)) end})
+    T:CreateButton({Name="admin zones (Top)", Callback=function() BypassTopTween(CFrame.new(-0.93, 120.48, -4297.55)) end})
+end
+
+local function ITS_Crawl()
+    local W = Rayfield:CreateWindow({Name="gumanba (crawl)", LoadingTitle="Loading...", ConfigurationSaving={Enabled=false}})
+    local T = W:CreateTab("Main", 4483345998)
+    T:CreateButton({Name="Teleport to og zone", Callback=function() if lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then lp.Character.HumanoidRootPart.CFrame = CFrame.new(-0.21, 116.10, -3938.90) end end})
+    T:CreateButton({Name="Teleport to lobby zone", Callback=function() if lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then lp.Character.HumanoidRootPart.CFrame = CFrame.new(0.38, 121.49, -4.80) end end})
+    T:CreateSlider({Name="Walkspeed", Range={18, 500}, CurrentValue=18, Increment=1, Callback=function(v) if lp.Character and lp.Character:FindFirstChild("Humanoid") then lp.Character.Humanoid.WalkSpeed = v end end})
+    T:CreateToggle({Name="Instant & Longer Interact", CurrentValue=false, Callback=function(v) _G.CrawlInt = v; task.spawn(function() while _G.CrawlInt do task.wait(0.5); for _, p in pairs(workspace:GetDescendants()) do if p:IsA("ProximityPrompt") then p.HoldDuration=0; p.MaxActivationDistance=20 end end end end) end})
+end
+
+local function ITS_Run()
+    local SG = Instance.new("ScreenGui", game.CoreGui); SG.Name="DeltaCustomGui"; SG.ResetOnSpawn=false
+    local MF = Instance.new("Frame", SG); MF.BackgroundColor3=Color3.fromRGB(25,25,25); MF.Position=UDim2.new(0.5,-110,0.4,0); MF.Size=UDim2.new(0,220,0,310); MF.Active=true; MF.Draggable=true; Instance.new("UICorner", MF)
+    local TB = Instance.new("Frame", MF); TB.Size=UDim2.new(1,0,0,30); TB.BackgroundColor3=Color3.fromRGB(40,40,40)
+    local TT = Instance.new("TextLabel", TB); TT.Size=UDim2.new(0.6,0,1,0); TT.Position=UDim2.new(0.05,0,0,0); TT.Text="Zone Master"; TT.TextColor3=Color3.new(1,1,1); TT.BackgroundTransparency=1; TT.TextXAlignment=0
+    local CB = Instance.new("TextButton", TB); CB.Size=UDim2.new(0,30,0,30); CB.Position=UDim2.new(1,-30,0,0); CB.Text="X"; CB.BackgroundColor3=Color3.fromRGB(180,40,40); CB.TextColor3=Color3.new(1,1,1); CB.MouseButton1Click:Connect(function() SG:Destroy() end)
+    local MB = Instance.new("TextButton", TB); MB.Size=UDim2.new(0,30,0,30); MB.Position=UDim2.new(1,-65,0,0); MB.Text="-"; MB.BackgroundColor3=Color3.fromRGB(60,60,60); MB.TextColor3=Color3.new(1,1,1)
+    local CF = Instance.new("Frame", MF); CF.Position=UDim2.new(0,0,0,35); CF.Size=UDim2.new(1,0,1,-35); CF.BackgroundTransparency=1
+    local UIL = Instance.new("UIListLayout", CF); UIL.Padding=UDim.new(0,6); UIL.HorizontalAlignment=2
+    local function AB(t,c,f) local b=Instance.new("TextButton",CF); b.Size=UDim2.new(0.9,0,0,38); b.BackgroundColor3=c; b.Text=t; b.TextColor3=Color3.new(1,1,1); b.Font=12; b.TextSize=13; Instance.new("UICorner",b).CornerRadius=UDim.new(0,5); b.MouseButton1Click:Connect(f); return b end
+    AB("Lobby Zones", Color3.fromRGB(100,100,100), function() lp.Character.HumanoidRootPart.CFrame=CFrame.new(10.07,8,-500.31) end)
+    AB("Divine Zones", Color3.fromRGB(60,80,150), function() lp.Character.HumanoidRootPart.CFrame=CFrame.new(-0.67,16.51,5424.10) end)
+    AB("Cosmic Zones", Color3.fromRGB(120,40,160), function() lp.Character.HumanoidRootPart.CFrame=CFrame.new(5.57,16.51,7322.85) end)
+    AB("Celestial Zones", Color3.fromRGB(180,140,40), function() lp.Character.HumanoidRootPart.CFrame=CFrame.new(-0.05,15.77,4204.88) end)
+    local intOn=false; local iBtn=AB("Instant Interact: OFF", Color3.fromRGB(80,40,40), function() end)
+    iBtn.MouseButton1Click:Connect(function() intOn=not intOn; iBtn.Text=intOn and "Instant Interact: ON" or "Instant Interact: OFF"; iBtn.BackgroundColor3=intOn and Color3.fromRGB(40,120,40) or Color3.fromRGB(80,40,40) end)
+    task.spawn(function() while task.wait(0.5) do if intOn then for _,v in pairs(workspace:GetDescendants()) do if v:IsA("ProximityPrompt") then v.HoldDuration=0; v.MaxActivationDistance=30 end end end end end)
+    local min=false; MB.MouseButton1Click:Connect(function() min=not min; CF.Visible=not min; MF.Size=min and UDim2.new(0,220,0,30) or UDim2.new(0,220,0,310); MB.Text=min and "+" or "-" end)
+end
+
+local function ITS_Drop()
+    local W2 = Rayfield:CreateWindow({Name="🧠 drop a brainrot", LoadingTitle="Loading...", ConfigurationSaving={Enabled=false}})
+    local T = W2:CreateTab("Main & Teleports", 4483362458)
+    T:CreateToggle({Name="Instant Interact + Long Reach 😈", CurrentValue=false, Callback=function(v) _G.DropInt=v; task.spawn(function() while _G.DropInt do for _,p in pairs(workspace:GetDescendants()) do if p:IsA("ProximityPrompt") then p.HoldDuration=0; p.MaxActivationDistance=20 end end; task.wait(1) end end) end})
+    T:CreateButton({Name="Lobby 😈", Callback=function() if lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then lp.Character.HumanoidRootPart.CFrame=CFrame.new(24.79,22.42,-6.84) end end})
+    T:CreateButton({Name="Secret Zone 😈", Callback=function() if lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then lp.Character.HumanoidRootPart.CFrame=CFrame.new(-70.35,-5877.39,-6.84) end end})
+    T:CreateButton({Name="OG Zone 😈", Callback=function() if lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then lp.Character.HumanoidRootPart.CFrame=CFrame.new(-70.35,-7097.74,-6.84) end end})
+    T:CreateToggle({Name="Spam Chat Bubble 😈", CurrentValue=false, Callback=function(v) _G.DropChat=v; task.spawn(function() while _G.DropChat do pcall(function() game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer("😈","All") end); task.wait(2) end end) end})
+end
+
+-- === MAIN HUB UI === --
+local Window = Rayfield:CreateWindow({Name="BOTAK-HUB EXPLOIT 👑", LoadingTitle="Loading Botak Hub...", LoadingSubtitle="by botak bocil", ConfigurationSaving={Enabled=false}, KeySystem=true, KeySettings={Title="Botak-Hub Exploit", Note="Key: opo", SaveKey=true, Key={"opo"}}})
+
+local TMain = Window:CreateTab("Player Mods", 4483345998)
+local TTele = Window:CreateTab("Teleports", 4483362458)
+local TMov = Window:CreateTab("Fly & Movement", 4483362458)
+local TESP = Window:CreateTab("ESP & World", 4483362458)
+local TScr = Window:CreateTab("Scripts Hub", 4483362458)
+
+-- PLAYER MODS
+TMain:CreateSlider({Name="WalkSpeed", Range={1,500}, CurrentValue=16, Increment=1, Callback=function(v) Set.WS=v; if lp.Character and lp.Character:FindFirstChild("Humanoid") then lp.Character.Humanoid.WalkSpeed=v end end})
+TMain:CreateSlider({Name="JumpPower", Range={50,500}, CurrentValue=50, Increment=1, Callback=function(v) Set.JP=v end})
+TMain:CreateSlider({Name="Gravity", Range={0,500}, CurrentValue=196.2, Increment=1, Callback=function(v) Set.Grav=v end})
+TMain:CreateSlider({Name="FOV", Range={70,120}, CurrentValue=70, Increment=1, Callback=function(v) Set.FOV=v end})
+TMain:CreateToggle({Name="Infinite Jump", CurrentValue=false, Callback=function(v) Set.IJ=v end})
+TMain:CreateToggle({Name="Noclip", CurrentValue=false, Callback=function(v) Set.NC=v end})
+TMain:CreateToggle({Name="Anti AFK", CurrentValue=false, Callback=function(v) Set.AFK=v end})
+TMain:CreateToggle({Name="Instant Interact (Optimized)", CurrentValue=false, Callback=function(v) Set.II=v; if Set.II then for _, d in pairs(game:GetDescendants()) do if d:IsA("ProximityPrompt") then d.HoldDuration=0; d.MaxActivationDistance=30 end end end end})
+
+-- TELEPORTS
+TTele:CreateButton({Name="Server Hop", Callback=function() local s = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..game.PlaceId.."/servers/Public?sortOrder=Asc&limit=100")); if s and s.data then for _,v in pairs(s.data) do if v.playing < v.maxPlayers and v.id ~= game.JobId then TS:TeleportToPlaceInstance(game.PlaceId, v.id, lp); return end end end end})
+local function GetP() local n={} for _,p in pairs(Players:GetPlayers()) do if p~=lp then table.insert(n,p.Name) end end return n end
+local PD = TTele:CreateDropdown({Name="TP To Player", Options=GetP(), CurrentOption="", MultipleOptions=false, Flag="TPD", Callback=function(o) local t=Players:FindFirstChild(o[1]); if t and t.Character and t.Character:FindFirstChild("HumanoidRootPart") then lp.Character.HumanoidRootPart.CFrame=t.Character.HumanoidRootPart.CFrame end end})
+TTele:CreateButton({Name="🔄 Refresh Players", Callback=function() PD:Refresh(GetP()) end})
+
+-- FULL MOVEMENT CONTROLS RESTORED
+TMov:CreateSlider({Name="Fly Up", Range={0,500}, CurrentValue=0, Increment=1, Callback=function(v) Set.FU=v end})
+TMov:CreateSlider({Name="Fly Down", Range={0,500}, CurrentValue=0, Increment=1, Callback=function(v) Set.FD=v end})
+TMov:CreateSlider({Name="Fly Front", Range={0,500}, CurrentValue=0, Increment=1, Callback=function(v) Set.FF=v end})
+TMov:CreateSlider({Name="Fly Back", Range={0,500}, CurrentValue=0, Increment=1, Callback=function(v) Set.FB=v end})
+TMov:CreateSlider({Name="Fly Left", Range={0,500}, CurrentValue=0, Increment=1, Callback=function(v) Set.FL=v end})
+TMov:CreateSlider({Name="Fly Right", Range={0,500}, CurrentValue=0, Increment=1, Callback=function(v) Set.FR=v end})
+
+-- ESP & WORLD RESTORED
+TESP:CreateToggle({Name="ESP Wallhack", CurrentValue=false, Callback=function(v) Set.ESP=v end})
+TESP:CreateButton({Name="Refresh ESP", Callback=function() for _,p in pairs(Players:GetPlayers()) do MkESP(p) end end})
+TESP:CreateButton({Name="FPS Booster", Callback=function() Lighting.GlobalShadows=false; settings().Rendering.QualityLevel=1 end})
+TESP:CreateButton({Name="Rejoin Same Server", Callback=function() TS:Teleport(game.PlaceId, lp) end})
+
+-- FULL SCRIPTS HUB LIST WITH ITS SCRIPTS ADDED
+local scriptList = {
+    {"escape getting shereeded for brainrot", ITS_EscapeShredded},
+    {"crawl for brainrot", ITS_Crawl},
+    {"run for brainrot", ITS_Run},
+    {"drop a brainrot", ITS_Drop},
+    {"idk ragdoll maybe or car", "https://pastefy.app/UqDEIOpO/raw"},
+    {"aimbot script universal", "https://pastebin.com/raw/fbwYKNEr"},
+    {"animation r6 gui (Sinister exploit)", "https://github.com/Sinister-Scripts/Roblox-Exploits/raw/refs/heads/main/FE-Animation-GUI-R6"},
+    {"fly invicible(Sinister exploit)", "https://github.com/Sinister-Scripts/Roblox-Exploits/raw/refs/heads/main/FE-Animated-Mobile-Fly"},
+    {"gojo (kao)", "https://raw.githubusercontent.com/Themindofneo/Kj/refs/heads/main/The%20honored%20one%20spawn%20emote.txt"},
+    {"Brookhaven", "https://raw.githubusercontent.com/kigredns/testUIDK/refs/heads/main/panel.lua"},
+    {"free hug r6", "https://rawscripts.net/raw/Universal-Script-FE-HUG-R6-23876"},
+    {"r6 dance fe", "https://raw.githubusercontent.com/p0e1/1/refs/heads/main/Fe%20R6%20Animation"},
+    {"universal teleport", "https://pastebin.com/raw/GhsjqyYh"},
+    {"universal 1.5", "https://pastefy.app/TQA4pfeI/raw"},
+    {"invisible", "https://raw.githubusercontent.com/giobolqvi1/invisible-script-Roblox-/refs/heads/main/35eqfiSD7k9phUg377kPQph73XpX1iCCyidQh65LFj53Psxy6FpTleCP1LVl8j98.lua.txt"},
+    {"universal anti cheat", "https://api.junkie-development.de/api/v1/luascripts/public/55f24f6e23fe2d5c53d0221de988080d9e51d55f00e2aeba7c64d12b9060f557/download"},
+    {"fling script", "https://raw.githubusercontent.com/0Ben1/fe/main/obf_rf6iQURzu1fqrytcnLBAvW34C9N55kS9g9G3CKz086rC47M6632sEd4ZZYB0AYgV.lua.txt"},
+    {"sigma dances", "https://raw.githubusercontent.com/ShutUpJamesTheLoserAlt/fes/refs/heads/main/e"},
+    {"r6 normal dance", "https://raw.githubusercontent.com/ShutUpJamesTheLoserAlt/fe/refs/heads/main/fdes"},
+    {"fe trolling 😂", "https://raw.githubusercontent.com/3LD4D0/FE-TROLLING-PLAYER-R6-R15/6eff8792afed57458d5114478b453a6f6bce5799/Fe%20trolling%20Player%20R6%20AND%20R15"},
+    {"garden horizon", "https://raw.githubusercontent.com/JNHHGaming/Garden-Horizons/refs/heads/main/JN%20HH%20Gaming"},
+    {"simple spells", "https://raw.githubusercontent.com/gumanba/Scripts/main/SimpleSpells"},
+    {"escape tsunami brainrot", "https://raw.githubusercontent.com/gumanba/Scripts/main/EscapeTsunamiForBrainrots"},
+    {"Escape Tsunami UFOV4", "https://raw.githubusercontent.com/osakaTP2/OsakaTP2/main/Escape%20Tsunami%20For%20BrainrotsUFOV4"},
+    {"99 night in forest credit ( voidware )", "https://raw.githubusercontent.com/Voidware/Main/main/NightForest"},
+    {"swing obby brainrot", "https://raw.githubusercontent.com/Nbill27/elbilll/refs/heads/main/loader.lua"},
+    {"Fly Universal (ITS)", "https://pastefy.app/TOXICU4j/raw"},
+    {"Flick Script", "https://rawscripts.net/raw/FPS-Flick-script-beta-version-try-it-76504"},
+    {"blox fruit script ( Made by gravity hub )", "https://raw.githubusercontent.com/GravityHub/Main/main/BloxFruit"},
+    {"Infinite Yield", "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"},
+    {"bring part", "https://raw.githubusercontent.com/Bac0nHck/Scripts/main/BringFlingPlayers"},
+    {"Get TP Tool", "TOOL"},
+    {"Vape V4", "https://raw.githubusercontent.com/7GrandDadPGN/VapeV4ForRoblox/main/NewMainScript.lua"},
+    {"Orca Hub", "https://raw.githubusercontent.com/OrcaHub/Orca/main/Orca.lua"}
+}
+
+local sNames = {} for _,s in ipairs(scriptList) do table.insert(sNames, s[1]) end
+TScr:CreateDropdown({Name="🔍 Search Script", Options=sNames, CurrentOption="", MultipleOptions=false, Flag="SSrch", Callback=function(o) 
+    for _,s in ipairs(scriptList) do if s[1]==o[1] then 
+        if s[2]=="TOOL" then local t=Instance.new("Tool",lp.Backpack); t.Name="TP Tool"; t.RequiresHandle=false; t.Activated:Connect(function() pcall(function() lp.Character:MoveTo(mouse.Hit.Position) end) end)
+        elseif type(s[2])=="function" then task.spawn(s[2]) 
+        else task.spawn(function() pcall(function() loadstring(game:HttpGet(s[2],true))() end) end) end 
+    end end 
+end})
+
+TScr:CreateSection("--- All Scripts ---")
+for _,s in ipairs(scriptList) do 
+    TScr:CreateButton({Name=s[1], Callback=function() 
+        if s[2]=="TOOL" then local t=Instance.new("Tool",lp.Backpack); t.Name="TP Tool"; t.RequiresHandle=false; t.Activated:Connect(function() pcall(function() lp.Character:MoveTo(mouse.Hit.Position) end) end)
+        elseif type(s[2])=="function" then task.spawn(s[2]) 
+        else task.spawn(function() pcall(function() loadstring(game:HttpGet(s[2],true))() end) end) end 
+    end}) 
+end
+
+-- RENDER LOOP (RESTORED FULL FLY AXIS & ESP)
+RunService.RenderStepped:Connect(function()
+    pcall(function() if lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then
+        local hrp=lp.Character.HumanoidRootPart; workspace.Gravity=Set.Grav; workspace.CurrentCamera.FieldOfView=Set.FOV
+        if Set.NC then for _,v in pairs(lp.Character:GetDescendants()) do if v:IsA("BasePart") then v.CanCollide=false end end end
+        if Set.FU>0 or Set.FD>0 or Set.FF>0 or Set.FB>0 or Set.FL>0 or Set.FR>0 then 
+            local c=workspace.CurrentCamera; local uv, lv, rv = Vector3.new(0,1,0), c.CFrame.LookVector, c.CFrame.RightVector
+            hrp.Velocity = (uv*Set.FU)-(uv*Set.FD)+(lv*Set.FF)-(lv*Set.FB)-(rv*Set.FL)+(rv*Set.FR) 
+        end
+    end end)
+end)
